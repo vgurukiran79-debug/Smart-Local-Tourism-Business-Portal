@@ -2,6 +2,8 @@ import {
   ArrowLeft,
   Calendar,
   Check,
+  ChevronLeft,
+  ChevronRight,
   Clock,
   Compass,
   Heart,
@@ -12,8 +14,8 @@ import {
   Utensils,
   BedDouble,
 } from 'lucide-react';
-import React, { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { MediaFrame } from '../components/MediaFrame';
 import { Modal } from '../components/Modal';
 import { usePortal } from '../context/PortalContext';
@@ -31,6 +33,7 @@ export function DestinationDetailsPage() {
     showToast,
   } = usePortal();
 
+  const navigate = useNavigate();
   const destination = destinations.find((d) => d.id === id) || destinations[0];
 
   const [activeSlide, setActiveSlide] = useState(0);
@@ -53,6 +56,14 @@ export function DestinationDetailsPage() {
       },
     ];
   }, [destination]);
+
+  useEffect(() => {
+    setActiveSlide(0);
+  }, [destination.id]);
+
+  const prevSlide = () =>
+    setActiveSlide((prev) => (prev - 1 + galleryItems.length) % galleryItems.length);
+  const nextSlide = () => setActiveSlide((prev) => (prev + 1) % galleryItems.length);
 
   const currentSlide = galleryItems[activeSlide] || galleryItems[0];
 
@@ -143,15 +154,40 @@ export function DestinationDetailsPage() {
         <div className="mt-6 grid gap-4 lg:grid-cols-12">
           <div className="lg:col-span-9">
             <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
-              <MediaFrame
-                src={currentSlide.image}
-                alt={currentSlide.caption}
-                variant={currentSlide.artVariant}
-                aspectClass="aspect-[16/9]"
-                label={currentSlide.caption}
-              />
-              <div className="border-t border-stone-100 px-4 py-2.5 text-xs text-zinc-600">
-                {currentSlide.caption}
+              <div className="relative">
+                <MediaFrame
+                  src={currentSlide.image}
+                  alt={currentSlide.caption}
+                  variant={currentSlide.artVariant}
+                  aspectClass="aspect-[16/9]"
+                  label={currentSlide.caption}
+                />
+                {galleryItems.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={prevSlide}
+                      aria-label="Previous photo"
+                      className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-sm transition-colors hover:bg-white"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={nextSlide}
+                      aria-label="Next photo"
+                      className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-zinc-900 shadow-sm transition-colors hover:bg-white"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+              <div className="flex items-center justify-between border-t border-stone-100 px-4 py-2.5 text-xs text-zinc-600">
+                <span>{currentSlide.caption}</span>
+                <span className="font-mono-tabular text-zinc-400">
+                  {activeSlide + 1} / {galleryItems.length}
+                </span>
               </div>
             </div>
           </div>
@@ -493,7 +529,28 @@ export function DestinationDetailsPage() {
                   Bengaluru
                 </text>
 
-                {/* Destination Pin */}
+                {/* Other clickable destination pins */}
+                {destinations
+                  .filter((d) => d.id !== destination.id)
+                  .slice(0, 8)
+                  .map((other) => (
+                    <g
+                      key={other.id}
+                      onClick={() => navigate(`/destinations/${other.id}`)}
+                      className="cursor-pointer"
+                    >
+                      <title>{other.name}</title>
+                      <circle
+                        cx={other.coordinates.mapX}
+                        cy={other.coordinates.mapY}
+                        r="1.4"
+                        fill="#10b981"
+                        fillOpacity="0.6"
+                      />
+                    </g>
+                  ))}
+
+                {/* Active Destination Pin */}
                 <circle
                   cx={destination.coordinates.mapX}
                   cy={destination.coordinates.mapY}

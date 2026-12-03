@@ -83,9 +83,9 @@ interface PortalContextValue {
 const PortalContext = createContext<PortalContextValue | null>(null);
 
 const STORAGE_KEYS = {
-  destinations: 'slt_destinations_v1',
-  events: 'slt_events_v1',
-  businesses: 'slt_businesses_v1',
+  destinations: 'slt_destinations_v2',
+  events: 'slt_events_v2',
+  businesses: 'slt_businesses_v2',
   reviews: 'slt_reviews_v1',
   users: 'slt_users_v1',
   currentUser: 'slt_current_user_v1',
@@ -107,15 +107,34 @@ function readStorage<T>(key: string, fallback: T): T {
 }
 
 export function PortalProvider({ children }: { children: React.ReactNode }) {
-  const [destinations, setDestinations] = useState<Destination[]>(() =>
-    readStorage(STORAGE_KEYS.destinations, INITIAL_DESTINATIONS)
-  );
-  const [events, setEvents] = useState<TourismEvent[]>(() => readStorage(STORAGE_KEYS.events, INITIAL_EVENTS));
+  const [destinations, setDestinations] = useState<Destination[]>(() => {
+    const stored = readStorage(STORAGE_KEYS.destinations, INITIAL_DESTINATIONS);
+    return stored.map((item) => {
+      const seed = INITIAL_DESTINATIONS.find((s) => s.id === item.id);
+      if (!seed) return item;
+      return {
+        ...item,
+        image: item.image || seed.image,
+        gallery: item.gallery?.some((g) => g.image) ? item.gallery : seed.gallery,
+      };
+    });
+  });
+  const [events, setEvents] = useState<TourismEvent[]>(() => {
+    const stored = readStorage(STORAGE_KEYS.events, INITIAL_EVENTS);
+    return stored.map((item) => {
+      const seed = INITIAL_EVENTS.find((s) => s.id === item.id);
+      return seed ? { ...item, image: item.image || seed.image } : item;
+    });
+  });
   const [restaurants] = useState<Restaurant[]>(INITIAL_RESTAURANTS);
   const [accommodations] = useState<Accommodation[]>(INITIAL_ACCOMMODATION);
-  const [businesses, setBusinesses] = useState<LocalBusiness[]>(() =>
-    readStorage(STORAGE_KEYS.businesses, INITIAL_BUSINESSES)
-  );
+  const [businesses, setBusinesses] = useState<LocalBusiness[]>(() => {
+    const stored = readStorage(STORAGE_KEYS.businesses, INITIAL_BUSINESSES);
+    return stored.map((item) => {
+      const seed = INITIAL_BUSINESSES.find((s) => s.id === item.id);
+      return seed ? { ...item, image: item.image || seed.image } : item;
+    });
+  });
   const [reviews, setReviews] = useState<ReviewItem[]>(() => readStorage(STORAGE_KEYS.reviews, INITIAL_REVIEWS));
   const [users, setUsers] = useState<UserProfile[]>(() => readStorage(STORAGE_KEYS.users, INITIAL_USERS));
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(() =>

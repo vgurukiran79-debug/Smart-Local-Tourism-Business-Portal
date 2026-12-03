@@ -92,6 +92,20 @@ export function HomePage() {
     return approved.filter((b) => b.category === businessTab);
   }, [businesses, businessTab]);
 
+  const heroSuggestions = useMemo(() => {
+    const q = heroQuery.trim().toLowerCase();
+    if (!q) return [];
+    return destinations
+      .filter(
+        (d) =>
+          d.name.toLowerCase().includes(q) ||
+          d.district.toLowerCase().includes(q) ||
+          d.location.toLowerCase().includes(q) ||
+          d.category.toLowerCase().includes(q)
+      )
+      .slice(0, 4);
+  }, [destinations, heroQuery]);
+
   const handleHeroSearch = (e: React.FormEvent) => {
     e.preventDefault();
     const params = new URLSearchParams();
@@ -127,44 +141,81 @@ export function HomePage() {
               journeys across heritage citadels, misty plantations, and community kitchens.
             </p>
 
-            {/* Hero Search Bar */}
-            <form
-              onSubmit={handleHeroSearch}
-              className="mt-8 grid gap-2.5 rounded-2xl bg-white p-2.5 shadow-xl sm:grid-cols-[1fr_210px_auto]"
-            >
-              <label className="flex items-center gap-2.5 rounded-xl bg-stone-50 px-3.5 py-2.5">
-                <Search className="h-4 w-4 shrink-0 text-zinc-400" />
-                <input
-                  type="text"
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder="Search Hampi, Coorg, waterfalls, temples..."
-                  aria-label="Search destination"
-                  className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
-                />
-              </label>
-
-              <select
-                value={heroCategory}
-                onChange={(e) => setHeroCategory(e.target.value)}
-                aria-label="Filter by category"
-                className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-zinc-800 focus:border-[#11382B] focus:outline-none"
+            {/* Hero Search Bar with Instant Suggestions */}
+            <div className="relative mt-8">
+              <form
+                onSubmit={handleHeroSearch}
+                className="grid gap-2.5 rounded-2xl bg-white p-2.5 shadow-xl sm:grid-cols-[1fr_210px_auto]"
               >
-                <option value="All">All Categories</option>
-                {DESTINATION_CATEGORIES.map((c) => (
-                  <option key={c.name} value={c.name}>
-                    {c.name}
-                  </option>
-                ))}
-              </select>
+                <label className="flex items-center gap-2.5 rounded-xl bg-stone-50 px-3.5 py-2.5">
+                  <Search className="h-4 w-4 shrink-0 text-zinc-400" />
+                  <input
+                    type="text"
+                    value={heroQuery}
+                    onChange={(e) => setHeroQuery(e.target.value)}
+                    placeholder="Search Hampi, Kabini, Gokarna, Kaveri, Pattadakal..."
+                    aria-label="Search destination"
+                    className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+                  />
+                </label>
 
-              <button
-                type="submit"
-                className="rounded-xl bg-[#11382B] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0c291f] whitespace-nowrap shrink-0"
-              >
-                Search
-              </button>
-            </form>
+                <select
+                  value={heroCategory}
+                  onChange={(e) => setHeroCategory(e.target.value)}
+                  aria-label="Filter by category"
+                  className="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm text-zinc-800 focus:border-[#11382B] focus:outline-none"
+                >
+                  <option value="All">All Categories</option>
+                  {DESTINATION_CATEGORIES.map((c) => (
+                    <option key={c.name} value={c.name}>
+                      {c.name}
+                    </option>
+                  ))}
+                </select>
+
+                <button
+                  type="submit"
+                  className="rounded-xl bg-[#11382B] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0c291f] whitespace-nowrap shrink-0"
+                >
+                  Search
+                </button>
+              </form>
+
+              {heroSuggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-full z-20 mt-2 overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-xl">
+                  <div className="border-b border-stone-100 px-4 py-2 text-[11px] font-medium text-zinc-500">
+                    Quick jump to destinations
+                  </div>
+                  <div className="divide-y divide-stone-100">
+                    {heroSuggestions.map((dest) => (
+                      <Link
+                        key={dest.id}
+                        to={`/destinations/${dest.id}`}
+                        className="flex items-center justify-between gap-3 px-4 py-2.5 transition-colors hover:bg-stone-50"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <img
+                            src={dest.image}
+                            alt={dest.name}
+                            referrerPolicy="no-referrer"
+                            className="h-10 w-14 shrink-0 rounded-lg object-cover bg-stone-200"
+                          />
+                          <div className="min-w-0">
+                            <div className="truncate text-sm font-semibold text-zinc-900">{dest.name}</div>
+                            <div className="truncate text-xs text-zinc-500">
+                              {dest.category} · {dest.location}
+                            </div>
+                          </div>
+                        </div>
+                        <span className="shrink-0 font-mono-tabular text-xs font-semibold text-[#11382B]">
+                          {dest.rating.toFixed(1)} ★
+                        </span>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
 
             {/* Primary CTA */}
             <div className="mt-6 flex flex-wrap items-center gap-4">

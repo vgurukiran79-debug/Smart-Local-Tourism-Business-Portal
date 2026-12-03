@@ -1,4 +1,4 @@
-import { LayoutGrid, List, RotateCcw, Search } from 'lucide-react';
+import { Heart, LayoutGrid, List, RotateCcw, Search } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { DestinationCard } from '../components/DestinationCard';
@@ -6,7 +6,7 @@ import { usePortal } from '../context/PortalContext';
 import { DESTINATION_CATEGORIES } from '../data/tourismData';
 
 export function ExplorePage() {
-  const { destinations } = usePortal();
+  const { destinations, wishlist } = usePortal();
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [query, setQuery] = useState(() => searchParams.get('q') || '');
@@ -15,6 +15,7 @@ export function ExplorePage() {
   const [budgetFilter, setBudgetFilter] = useState<'All' | 'Budget' | 'Mid-Range' | 'Premium'>('All');
   const [ratingFilter, setRatingFilter] = useState<number>(0);
   const [distanceFilter, setDistanceFilter] = useState<number>(0);
+  const [savedOnly, setSavedOnly] = useState(false);
   const [sortBy, setSortBy] = useState<'popularity' | 'rating' | 'budget'>('popularity');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -34,6 +35,7 @@ export function ExplorePage() {
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = destinations.filter((d) => {
+      if (savedOnly && !wishlist.includes(d.id)) return false;
       if (
         q &&
         !d.name.toLowerCase().includes(q) &&
@@ -58,7 +60,18 @@ export function ExplorePage() {
       return [...list].sort((a, b) => a.estimatedBudget - b.estimatedBudget);
     }
     return [...list].sort((a, b) => b.popularity - a.popularity);
-  }, [destinations, query, districtFilter, categoryFilter, budgetFilter, ratingFilter, distanceFilter, sortBy]);
+  }, [
+    destinations,
+    wishlist,
+    savedOnly,
+    query,
+    districtFilter,
+    categoryFilter,
+    budgetFilter,
+    ratingFilter,
+    distanceFilter,
+    sortBy,
+  ]);
 
   const resetFilters = () => {
     setIsRefreshing(true);
@@ -68,6 +81,7 @@ export function ExplorePage() {
     setBudgetFilter('All');
     setRatingFilter(0);
     setDistanceFilter(0);
+    setSavedOnly(false);
     setSortBy('popularity');
     setSearchParams({});
     window.setTimeout(() => setIsRefreshing(false), 180);
@@ -86,8 +100,37 @@ export function ExplorePage() {
         </p>
       </div>
 
+      {/* Quick Category Segmented Tabs */}
+      <div className="mt-6 flex items-center gap-1.5 overflow-x-auto pb-1">
+        <button
+          type="button"
+          onClick={() => setCategoryFilter('All')}
+          className={`rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+            categoryFilter === 'All'
+              ? 'border-[#11382B] bg-[#11382B] text-white'
+              : 'border-stone-200 bg-white text-zinc-700 hover:border-stone-300'
+          }`}
+        >
+          All Places
+        </button>
+        {DESTINATION_CATEGORIES.map((c) => (
+          <button
+            key={c.name}
+            type="button"
+            onClick={() => setCategoryFilter(c.name)}
+            className={`rounded-lg border px-3.5 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+              categoryFilter === c.name
+                ? 'border-[#11382B] bg-[#11382B] text-white'
+                : 'border-stone-200 bg-white text-zinc-700 hover:border-stone-300'
+            }`}
+          >
+            {c.name}
+          </button>
+        ))}
+      </div>
+
       {/* Filter Toolbar */}
-      <div className="mt-6 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+      <div className="mt-4 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-4">
           <label className="flex items-center gap-2 rounded-lg border border-stone-200 bg-[#FAF9F6] px-3 py-2">
             <Search className="h-4 w-4 shrink-0 text-zinc-400" />
@@ -143,7 +186,7 @@ export function ExplorePage() {
         </div>
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-t border-stone-100 pt-3">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             <select
               value={ratingFilter}
               onChange={(e) => setRatingFilter(Number(e.target.value))}
@@ -178,6 +221,19 @@ export function ExplorePage() {
               <option value="rating">Sort: Highest Rating</option>
               <option value="budget">Sort: Lowest Budget</option>
             </select>
+
+            <button
+              type="button"
+              onClick={() => setSavedOnly((prev) => !prev)}
+              className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                savedOnly
+                  ? 'border-[#11382B] bg-emerald-50 text-[#11382B]'
+                  : 'border-stone-200 bg-white text-zinc-700 hover:bg-stone-50'
+              }`}
+            >
+              <Heart className={`h-3.5 w-3.5 ${savedOnly ? 'fill-emerald-600 text-emerald-600' : ''}`} />
+              Saved ({wishlist.length})
+            </button>
 
             <button
               type="button"

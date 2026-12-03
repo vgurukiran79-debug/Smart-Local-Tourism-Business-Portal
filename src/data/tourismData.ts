@@ -15,6 +15,12 @@ export const COORG_IMAGE = '/src/assets/images/dest_coorg_hills_1796289252368.jp
 export const JOG_IMAGE = '/src/assets/images/dest_jog_falls_1796289253062.jpg';
 export const FOOD_IMAGE = '/src/assets/images/food_karnataka_feast_1796289253183.jpg';
 export const STAY_IMAGE = '/src/assets/images/stay_malnad_homestay_1796289255229.jpg';
+export const KABINI_IMAGE = '/src/assets/images/dest_kabini_wildlife_1796290573449.jpg';
+export const GOKARNA_IMAGE = '/src/assets/images/dest_gokarna_coast_1796290573810.jpg';
+export const PATTADAKAL_IMAGE = '/src/assets/images/dest_pattadakal_badami_1796290574100.jpg';
+export const KAVERI_IMAGE = '/src/assets/images/dest_kaveri_falls_1796290575291.jpg';
+export const BELUR_IMAGE = '/src/assets/images/dest_belur_temple_1796290574976.jpg';
+export const CRAFTS_IMAGE = '/src/assets/images/dest_karnataka_crafts_1796290576678.jpg';
 
 export const DESTINATION_CATEGORIES: Array<{
   name: DestinationCategory;
@@ -55,7 +61,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     artVariant: 'mysore',
     gallery: [
       { image: MYSORE_IMAGE, artVariant: 'mysore', caption: 'Evening illumination across the palace facade' },
-      { artVariant: 'market', caption: 'Devaraja spice & flower market nearby' },
+      { image: CRAFTS_IMAGE, artVariant: 'market', caption: 'Devaraja spice & flower market nearby' },
       { image: FOOD_IMAGE, artVariant: 'food', caption: 'Traditional Mysuru banana-leaf feast' },
     ],
     mainAttractions: [
@@ -98,8 +104,8 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     artVariant: 'hampi',
     gallery: [
       { image: HERO_IMAGE, artVariant: 'hampi', caption: 'Vittala Temple Stone Chariot and Tungabhadra valley' },
-      { artVariant: 'badami', caption: 'Granite boulder ridges at sunrise' },
-      { artVariant: 'stay', caption: 'Stone courtyard stays near Kamalapura' },
+      { image: PATTADAKAL_IMAGE, artVariant: 'badami', caption: 'Deccan sandstone & granite temple heritage' },
+      { image: STAY_IMAGE, artVariant: 'stay', caption: 'Heritage courtyard stays near Kamalapura' },
     ],
     mainAttractions: [
       'Vittala Temple Complex & Iconic Stone Chariot',
@@ -134,20 +140,20 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     recommendedDays: 3,
     destinationType: 'Hill Station',
     shortDescription:
-      'Rolling shade-grown coffee and cardamom estates draped in Western Ghats mist, Kodava heritage, and forest cascades.',
+      'Rolling shade-grown coffee and cardamom estates draped in Western Ghats mist, Kodava heritage, and Kaveri valley trails.',
     fullDescription:
-      'Known as the Scotland of India, Kodagu blends dense shola forests, pepper-vine draped estates, and warm Kodava hospitality. Visitors wake to estate mist, walk trails past Abbey Falls, sample pandi curry or bamboo shoot dishes, and visit the sacred river source at Talacauvery.',
+      'Known as the Scotland of India, Kodagu blends dense shola forests, pepper-vine draped estates, and warm Kodava hospitality. Visitors wake to estate mist, walk trails past Abbey Falls, sample bamboo shoot dishes, and visit the sacred Kaveri river source at Talacauvery.',
     image: COORG_IMAGE,
     artVariant: 'coorg',
     gallery: [
       { image: COORG_IMAGE, artVariant: 'coorg', caption: 'Morning mist over Kodagu coffee plantations' },
       { image: STAY_IMAGE, artVariant: 'stay', caption: 'Estate homestay veranda surrounded by greenery' },
-      { image: JOG_IMAGE, artVariant: 'jog', caption: 'Monsoon forest waterfalls in the Western Ghats' },
+      { image: KAVERI_IMAGE, artVariant: 'jog', caption: 'Kaveri basin cascades and forest valleys' },
     ],
     mainAttractions: [
       'Raja’s Seat sunset pavilion overlooking valley ridges',
       'Abbey Falls suspended walkway inside private spice estates',
-      'Dubare Elephant Camp along the Cauvery river',
+      'Dubare Elephant Camp along the Kaveri river',
       'Namdroling Monastery (Golden Temple) in Bylakuppe',
     ],
     bestTimeToVisit: 'October to May (coffee blossom blooms in March–April)',
@@ -262,10 +268,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'A laid-back temple town stitched to crescent Arabian Sea coves via cliff-top headland hikes.',
     fullDescription:
       'Gokarna bridges sacred coastal heritage at the ancient Mahabaleshwar Temple with one of South India’s best coastal treks. Walking from Belekan through Paradise Beach, Half Moon Beach, Om Beach, and Kudle reveals quiet laterite cliffs and glowing sunsets.',
+    image: GOKARNA_IMAGE,
     artVariant: 'gokarna',
     gallery: [
-      { artVariant: 'gokarna', caption: 'Crescent bay curves of Om Beach and headland trail' },
-      { artVariant: 'culture', caption: 'Evening temple lamps in old Gokarna town' },
+      { image: GOKARNA_IMAGE, artVariant: 'gokarna', caption: 'Crescent bay curves of Om Beach and headland trail' },
+      { image: PATTADAKAL_IMAGE, artVariant: 'culture', caption: 'Ancient stone temple architecture nearby' },
     ],
     mainAttractions: [
       '5-Beach Headland Trek (Kudle to Paradise Beach)',
@@ -285,9 +292,9 @@ export const INITIAL_DESTINATIONS: Destination[] = [
   },
   {
     id: 'badami',
-    name: 'Badami Cave Temples',
+    name: 'Badami & Pattadakal Heritage',
     district: 'Bagalkot',
-    location: 'Badami, Bagalkot',
+    location: 'Badami & Pattadakal, Bagalkot',
     category: 'Temples',
     interests: ['History', 'Temples', 'Photography'],
     rating: 4.7,
@@ -299,19 +306,20 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     recommendedDays: 2,
     destinationType: 'Heritage Town',
     shortDescription:
-      'Sixth-century Chalukyan rock-cut sanctuaries carved directly into dramatic red sandstone cliffs above Agastya Lake.',
+      'Sixth-century Chalukyan rock-cut caves and UNESCO Pattadakal sandstone temples overlooking Agastya Lake.',
     fullDescription:
-      'Capital of the Early Chalukyas, Badami showcases four luminous sandstone cave temples overlooking emerald Agastya Tirtha. Opposite the caves sits Bhootanatha Temple reflecting in calm water, while nearby Aihole and Pattadakal complete the cradle of Indian temple architecture.',
+      'Capital of the Early Chalukyas, Badami showcases four luminous sandstone cave temples overlooking emerald Agastya Tirtha. Opposite the caves sits Bhootanatha Temple reflecting in calm water, while nearby Pattadakal and Aihole form a UNESCO World Heritage cradle of Indian temple architecture.',
+    image: PATTADAKAL_IMAGE,
     artVariant: 'badami',
     gallery: [
-      { artVariant: 'badami', caption: 'Red sandstone cliffs & Bhootanatha temple reflections' },
+      { image: PATTADAKAL_IMAGE, artVariant: 'badami', caption: 'Red sandstone cliffs & Chalukyan temple reflections' },
       { image: HERO_IMAGE, artVariant: 'hampi', caption: 'Deccan stone temple artistry' },
     ],
     mainAttractions: [
       'Caves 1–4 Chalukyan rock-cut relief sculptures',
+      'UNESCO Pattadakal Group of Monuments along Malaprabha River',
       'Bhootanatha Temple group on Agastya Lake',
-      'Badami North Fort & Shivalaya trail',
-      'Day circuit to UNESCO Pattadakal & Aihole',
+      'Badami North Fort & Aihole temple circuit',
     ],
     bestTimeToVisit: 'October to February',
     openingHours: '6:00 AM – 6:00 PM daily',
@@ -319,7 +327,7 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     facilities: ['ASI Museum', 'Guided stone heritage walks', 'Drinking water stations'],
     travelTips: [
       'Climb the sandstone cave steps by 7:30 AM before the afternoon sun warms the gorge.',
-      'Hire an accredited guide at the gate to decode the 18-armed Nataraja and Trivikrama carvings.',
+      'Hire an accredited guide at Pattadakal to decode the Nagara and Dravida shikhara styles side-by-side.',
     ],
     coordinates: { lat: 15.915, lng: 75.6768, mapX: 35, mapY: 27 },
   },
@@ -342,10 +350,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'Masterpiece of 12th-century Hoysala soapstone craftsmanship famed for lathe-turned pillars and Madanika bracket sculptures.',
     fullDescription:
       'Commissioned by King Vishnuvardhana in 1117 CE along the banks of the Yagachi River, Belur’s Chennakeshava Temple took 103 years to finish. Every inch of its star-shaped platform is alive with miniature friezes of elephants, dancers, and intricate rotating pillars.',
+    image: BELUR_IMAGE,
     artVariant: 'belur',
     gallery: [
-      { artVariant: 'belur', caption: 'Star-plan Hoysala sanctum and soapstone carvings' },
-      { artVariant: 'halebidu', caption: 'Twin Hoysala architectural circuit' },
+      { image: BELUR_IMAGE, artVariant: 'belur', caption: 'Star-plan Hoysala sanctum and soapstone carvings' },
+      { image: PATTADAKAL_IMAGE, artVariant: 'halebidu', caption: 'Historic Karnataka stone temple architecture' },
     ],
     mainAttractions: [
       '42 Madanika (celestial maiden) stone bracket figures',
@@ -382,10 +391,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'UNESCO-listed twin-shrine Hoysala complex adorned with continuous epic friezes and colossal monolithic Nandi pavilions.',
     fullDescription:
       'Formerly Dwarasamudra, the royal capital of the Hoysalas, Halebidu holds the grandest expression of Hoysala soapstone carving. Over 240 uninterrupted relief panels wrap around the outer walls above a lakeside garden and ASI sculpture museum.',
+    image: BELUR_IMAGE,
     artVariant: 'halebidu',
     gallery: [
-      { artVariant: 'halebidu', caption: 'Twin Hoysaleswara shrines beside Dwarasamudra lake' },
-      { artVariant: 'belur', caption: 'Intricate Hoysala stone friezes' },
+      { image: BELUR_IMAGE, artVariant: 'halebidu', caption: 'Twin Hoysaleswara shrines beside Dwarasamudra lake' },
+      { image: HERO_IMAGE, artVariant: 'hampi', caption: 'Sculpted Dravidian stone colonnades' },
     ],
     mainAttractions: [
       'Twin Hoysaleswara and Shantaleswara Garbhagrihas',
@@ -421,10 +431,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'Ancient hill fortress standing 1,478m above sea level where dawn breaks over an ocean of drifting valley clouds.',
     fullDescription:
       'Just an hour north of Bengaluru, Nandi Durg combines Tipu Sultan’s cliffside Drop, the thousand-year-old Yoga Nandeeshwara Temple, and paved eucalyptus avenues that catch morning mist above the plains.',
+    image: COORG_IMAGE,
     artVariant: 'nandi',
     gallery: [
-      { artVariant: 'nandi', caption: 'Sea of clouds below the eastern stone ramparts' },
-      { image: COORG_IMAGE, artVariant: 'coorg', caption: 'Misty morning hill ridges' },
+      { image: COORG_IMAGE, artVariant: 'nandi', caption: 'Sea of clouds below the misty morning ridges' },
+      { image: STAY_IMAGE, artVariant: 'stay', caption: 'Countryside hill-base stay' },
     ],
     mainAttractions: [
       'Sunrise Viewpoint & Tipu’s Drop cliff ledge',
@@ -444,9 +455,9 @@ export const INITIAL_DESTINATIONS: Destination[] = [
   },
   {
     id: 'shivanasamudra',
-    name: 'Shivanasamudra Twin Falls',
+    name: 'Kaveri Twin Falls (Shivanasamudra)',
     district: 'Mandya',
-    location: 'Mandya, Karnataka',
+    location: 'Kaveri Basin, Mandya',
     category: 'Nature & Waterfalls',
     interests: ['Nature', 'Photography'],
     rating: 4.6,
@@ -458,16 +469,17 @@ export const INITIAL_DESTINATIONS: Destination[] = [
     recommendedDays: 1,
     destinationType: 'Forest & Wildlife',
     shortDescription:
-      'Segmented Cauvery River cataracts—Gaganachukki and Bharachukki—thundering into a lush Deccan canyon.',
+      'Segmented Kaveri River cataracts—Gaganachukki and Bharachukki—thundering into a lush Deccan canyon.',
     fullDescription:
-      'Where the sacred Cauvery splits around the island town of Shivanasamudra, two dramatic cascades plunge over 90 metres down rocky stepped cliffs. Nearby stands Asia’s first major hydroelectric power station established in 1902.',
+      'Where the sacred Kaveri (Cauvery) River splits around the island town of Shivanasamudra, two dramatic cascades plunge over 90 metres down rocky stepped cliffs. Nearby stands Asia’s first major hydroelectric power station established in 1902.',
+    image: KAVERI_IMAGE,
     artVariant: 'shivanasamudra',
     gallery: [
-      { artVariant: 'shivanasamudra', caption: 'Segmented cascades of Gaganachukki and Bharachukki' },
-      { image: JOG_IMAGE, artVariant: 'jog', caption: 'Monsoon roar along rocky gorges' },
+      { image: KAVERI_IMAGE, artVariant: 'shivanasamudra', caption: 'Kaveri River twin cascades at Gaganachukki and Bharachukki' },
+      { image: JOG_IMAGE, artVariant: 'jog', caption: 'Monsoon waterfall roar along emerald cliffs' },
     ],
     mainAttractions: [
-      'Gaganachukki upper viewpoint watchtower',
+      'Gaganachukki upper Kaveri viewpoint watchtower',
       'Bharachukki amphitheatre cascade & coracle pond (seasonal)',
       '1902 Historic Hydroelectric Bluff viewpoint',
       'Talakadu buried temples 25 km downstream',
@@ -501,9 +513,10 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'Premier Nagarhole backwater reserve famed for misty boat safaris, Asiatic elephant herds, and elusive melanistic leopards.',
     fullDescription:
       'Bordered by the serene Kabini Reservoir between Nagarhole and Bandipur National Parks, Kabini hosts one of the highest densities of wild elephants in Asia alongside Bengal tigers, dholes, and over 270 bird species.',
+    image: KABINI_IMAGE,
     artVariant: 'kabini',
     gallery: [
-      { artVariant: 'kabini', caption: 'Dawn mist along the Kabini backwaters and bamboo groves' },
+      { image: KABINI_IMAGE, artVariant: 'kabini', caption: 'Dawn mist along Kabini backwaters with elephant herds' },
       { image: STAY_IMAGE, artVariant: 'stay', caption: 'Eco-lodge hospitality on the forest fringe' },
     ],
     mainAttractions: [
@@ -540,9 +553,10 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'Century-old covered market brimming with fragrant jasmine garlands, sandalwood incense, Nanjangud rasabale bananas, and vibrant kumkum cones.',
     fullDescription:
       'Dating back to the late 1800s, Devaraja Market pulses with daily local commerce. Walking its narrow stone corridors reveals pyramid displays of natural pigment powders, freshly woven marigold strings, hand-rolled Mysore agarbathi, and warm local tea stalls.',
+    image: CRAFTS_IMAGE,
     artVariant: 'market',
     gallery: [
-      { artVariant: 'market', caption: 'Colourful kumkum cones and flower stalls inside Devaraja Market' },
+      { image: CRAFTS_IMAGE, artVariant: 'market', caption: 'Marigold garlands and artisan craft stalls' },
       { image: FOOD_IMAGE, artVariant: 'food', caption: 'Traditional Mysuru snacks right outside the market' },
     ],
     mainAttractions: [
@@ -578,10 +592,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'GI-tagged "Gombegala Ooru" where artisans turn ivory-wood toys finished with non-toxic vegetable dyes and natural lac.',
     fullDescription:
       'Supported historically by Tipu Sultan who invited Persian artisans to train local woodworkers, Channapatna sustains hundreds of family workshops crafting colourful spinning tops, storytelling dolls, and contemporary kitchenware.',
+    image: CRAFTS_IMAGE,
     artVariant: 'handicrafts',
     gallery: [
-      { artVariant: 'handicrafts', caption: 'Hand-lathed wooden dolls polished with natural lac' },
-      { artVariant: 'museum', caption: 'Nearby heritage craft showcase' },
+      { image: CRAFTS_IMAGE, artVariant: 'handicrafts', caption: 'Hand-lathed wooden dolls polished with natural lac' },
+      { image: BELUR_IMAGE, artVariant: 'museum', caption: 'Regional heritage craftsmanship' },
     ],
     mainAttractions: [
       'Live lathe-turning demonstrations in artisan clusters',
@@ -616,10 +631,11 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       '15-acre open-air folklore campus preserving 5,000+ rural artefacts, shadow puppets, bronze masks, and folk music instruments.',
     fullDescription:
       'Curated by folklorist H. L. Nage Gowda, Janapada Loka celebrates rural Karnataka’s living traditions across Lokamahal museum galleries, a village crafts courtyard, and weekend open-air theatre performances.',
+    image: BELUR_IMAGE,
     artVariant: 'museum',
     gallery: [
-      { artVariant: 'museum', caption: 'Lokamahal folklore galleries and bronze ritual masks' },
-      { artVariant: 'handicrafts', caption: 'Traditional puppetry and village instruments' },
+      { image: BELUR_IMAGE, artVariant: 'museum', caption: 'Carved stone and rural heritage displays' },
+      { image: CRAFTS_IMAGE, artVariant: 'handicrafts', caption: 'Traditional puppetry and village craft displays' },
     ],
     mainAttractions: [
       'Lokamahal two-storey ethnographic museum',
@@ -654,9 +670,10 @@ export const INITIAL_DESTINATIONS: Destination[] = [
       'Immerse in vibrant coastal theatre, intricate temple rhythms, pristine Malpe shores, and authentic Udupi vegetarian cuisine.',
     fullDescription:
       'Udupi’s cultural fabric comes alive after dusk with Yakshagana—an exuberant dance-drama combining towering painted headpieces, chande percussion, and mythological storytelling—alongside 800-year-old Sri Krishna Matha traditions.',
+    image: GOKARNA_IMAGE,
     artVariant: 'culture',
     gallery: [
-      { artVariant: 'culture', caption: 'Ornate Yakshagana crown and theatre percussion' },
+      { image: GOKARNA_IMAGE, artVariant: 'culture', caption: 'Coastal Karavali shores near Malpe & Udupi' },
       { image: FOOD_IMAGE, artVariant: 'food', caption: 'Authentic Udupi banana-leaf meal' },
     ],
     mainAttractions: [
@@ -737,6 +754,7 @@ export const INITIAL_EVENTS: TourismEvent[] = [
     highlights: ['Open-air temple backdrop', 'Craft & Ilkal saree exhibition', 'Guided heritage walks'],
     timings: '6:00 PM – 9:30 PM',
     entryInfo: 'Free cultural entry',
+    image: PATTADAKAL_IMAGE,
     artVariant: 'badami',
   },
   {
@@ -752,6 +770,7 @@ export const INITIAL_EVENTS: TourismEvent[] = [
     highlights: ['Traditional folk percussion', 'Coastal food stalls', 'Community heritage showcase'],
     timings: '8:00 AM – 8:00 PM',
     entryInfo: 'Free spectator stands',
+    image: KAVERI_IMAGE,
     artVariant: 'culture',
   },
   {
@@ -783,6 +802,7 @@ export const INITIAL_EVENTS: TourismEvent[] = [
     highlights: ['Midnight jasmine floral procession', 'Guided Old Pete heritage walk', 'Traditional street snacks'],
     timings: '9:00 PM – 2:00 AM',
     entryInfo: 'Free public festival',
+    image: CRAFTS_IMAGE,
     artVariant: 'market',
   },
   {
@@ -798,6 +818,7 @@ export const INITIAL_EVENTS: TourismEvent[] = [
     highlights: ['Hands-on lathe workshops', 'Vegetable dye demonstrations', 'Direct-from-artisan stalls'],
     timings: '10:00 AM – 6:30 PM',
     entryInfo: 'Free admission',
+    image: CRAFTS_IMAGE,
     artVariant: 'handicrafts',
   },
 ];
@@ -851,6 +872,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Warm family-run dining room celebrating authentic Kodava spice blends, black-vinegar marinades, and steamed rice-ball classics.',
     timings: '12:00 PM – 3:30 PM · 7:00 PM – 10:00 PM',
+    image: COORG_IMAGE,
     artVariant: 'coorg',
   },
   {
@@ -867,6 +889,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Beloved Mangalorean dining hall highlighting freshly ground roasted red chilli masalas, lacy rice-flour neer dosa, and coastal thalis.',
     timings: '11:30 AM – 3:30 PM · 7:00 PM – 10:30 PM',
+    image: GOKARNA_IMAGE,
     artVariant: 'gokarna',
   },
   {
@@ -883,6 +906,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Shaded open-air dining spot overlooking banana groves, serving North Karnataka jowar rotis, stuffed brinjal curry, and wholesome meals.',
     timings: '8:00 AM – 10:00 PM daily',
+    image: HERO_IMAGE,
     artVariant: 'hampi',
   },
   {
@@ -899,6 +923,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Bengaluru’s legendary evening vegetarian food street lined with historic carts dishing out crisp savouries and warm stuffed obbattu.',
     timings: '5:30 PM – 11:00 PM daily',
+    image: CRAFTS_IMAGE,
     artVariant: 'market',
   },
   {
@@ -915,6 +940,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Bustling local breakfast institution fuelling trekkers and estate growers with sizzling butter dosas and aromatic single-origin coffee.',
     timings: '7:00 AM – 12:30 PM · 3:30 PM – 8:30 PM',
+    image: FOOD_IMAGE,
     artVariant: 'stay',
   },
   {
@@ -931,6 +957,7 @@ export const INITIAL_RESTAURANTS: Restaurant[] = [
     description:
       'Spacious village-themed dining pavilion showcasing regional Karnataka thalis sourced from local rural growers.',
     timings: '7:00 AM – 10:00 PM daily',
+    image: FOOD_IMAGE,
     artVariant: 'museum',
   },
 ];
@@ -997,6 +1024,7 @@ export const INITIAL_ACCOMMODATION: Accommodation[] = [
     description:
       'Low-impact bamboo and stone cottages along the Kabini backwaters designed for wildlife enthusiasts and birders.',
     contactPhone: '+91 99001 33482',
+    image: KABINI_IMAGE,
     artVariant: 'kabini',
   },
   {
@@ -1012,6 +1040,7 @@ export const INITIAL_ACCOMMODATION: Accommodation[] = [
     description:
       'Clean, breezy stone-walled guest house 1.5 km from the Royal Enclosure with easy early-morning access to monuments.',
     contactPhone: '+91 94492 18273',
+    image: HERO_IMAGE,
     artVariant: 'hampi',
   },
   {
@@ -1027,6 +1056,7 @@ export const INITIAL_ACCOMMODATION: Accommodation[] = [
     description:
       'Simple coastal bamboo and palm-thatch cottages nestled above Kudle cove, ideal for headland trekkers and solo travellers.',
     contactPhone: '+91 97415 62811',
+    image: GOKARNA_IMAGE,
     artVariant: 'gokarna',
   },
   {
@@ -1042,6 +1072,7 @@ export const INITIAL_ACCOMMODATION: Accommodation[] = [
     description:
       'Tranquil stone-and-timber lodge just 500 metres from Chennakeshava Temple, tailored for heritage circuit explorers.',
     contactPhone: '+91 8177 222 450',
+    image: BELUR_IMAGE,
     artVariant: 'belur',
   },
   {
@@ -1057,6 +1088,7 @@ export const INITIAL_ACCOMMODATION: Accommodation[] = [
     description:
       'Practical basecamp at the foot of Nandi Hills tailored for weekend hikers, road cyclists, and sunrise photographers.',
     contactPhone: '+91 96114 88320',
+    image: STAY_IMAGE,
     artVariant: 'nandi',
   },
 ];
@@ -1112,25 +1144,26 @@ export const INITIAL_BUSINESSES: LocalBusiness[] = [
   },
   {
     id: 'biz-4',
-    businessName: 'Cauvery Lacquerware Guild',
+    businessName: 'Kaveri Lacquerware Guild',
     ownerName: 'Shankarappa & Sons',
     category: 'Handicraft Seller',
     location: 'Channapatna, Ramanagara',
     contactNumber: '+91 97400 29183',
-    description: 'Third-generation artisan cooperative crafting GI-certified ivory-wood toys with non-toxic vegetable dyes.',
+    description: 'Third-generation artisan cooperative along the Kaveri belt crafting GI-certified ivory-wood toys with natural vegetable dyes.',
     servicesOffered: ['Custom Souvenirs', 'Live Lathe Demo', 'Artisan Workshops'],
     priceRange: '₹250 – ₹2,500',
     rating: 4.8,
     status: 'Approved',
     submittedAt: '2026-11-08',
+    image: CRAFTS_IMAGE,
     artVariant: 'handicrafts',
   },
   {
     id: 'biz-5',
-    businessName: 'Agastya Sandstone Trails',
+    businessName: 'Pattadakal & Badami Sandstone Trails',
     ownerName: 'Kavitha Kulkarni',
     category: 'Local Guide',
-    location: 'Badami, Bagalkot',
+    location: 'Badami & Pattadakal, Bagalkot',
     contactNumber: '+91 99801 44519',
     description: 'Chalukyan temple architecture walks connecting Badami caves, Pattadakal, and Aihole artisan villages.',
     servicesOffered: ['Full-Day Circuit Guide', 'School Heritage Tours'],
@@ -1138,6 +1171,7 @@ export const INITIAL_BUSINESSES: LocalBusiness[] = [
     rating: 4.7,
     status: 'Pending',
     submittedAt: '2026-11-28',
+    image: PATTADAKAL_IMAGE,
     artVariant: 'badami',
   },
   {
@@ -1153,6 +1187,7 @@ export const INITIAL_BUSINESSES: LocalBusiness[] = [
     rating: 4.8,
     status: 'Pending',
     submittedAt: '2026-12-01',
+    image: CRAFTS_IMAGE,
     artVariant: 'culture',
   },
 ];
